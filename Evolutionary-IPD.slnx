@@ -10,7 +10,16 @@
     <BuildType Name="StandaloneWindows64+Release" />
     <BuildType Name="StandaloneWindows64+Tests" />
   </Configurations>
-  <Folder Name="/Packages/" />
+  <Folder Name="/Packages/">
+    <Project Path="Packages/com.unity.probuilder/Addons/Unity.ProBuilder.AddOns.Editor.gen.csproj" />
+    <Project Path="Packages/com.unity.probuilder/AssetIdRemapUtility/Editor/Unity.ProBuilder.AssetIdRemapUtility.gen.csproj" />
+    <Project Path="Packages/com.unity.probuilder/Editor/Unity.ProBuilder.Editor.gen.csproj" />
+    <Project Path="Packages/com.unity.probuilder/External/CSG/Unity.ProBuilder.Csg.gen.csproj" />
+    <Project Path="Packages/com.unity.probuilder/External/KdTree/Unity.ProBuilder.KdTree.gen.csproj" />
+    <Project Path="Packages/com.unity.probuilder/External/Poly2Tri/Unity.ProBuilder.Poly2Tri.gen.csproj" />
+    <Project Path="Packages/com.unity.probuilder/External/StlExporter/Unity.ProBuilder.Stl.gen.csproj" />
+    <Project Path="Packages/com.unity.probuilder/Runtime/Unity.ProBuilder.gen.csproj" />
+  </Folder>
   <Project Path="Assets/Assembly-CSharp-Editor.gen.csproj" />
   <Project Path="Assets/Assembly-CSharp.gen.csproj" />
   <Project Path="Main.EntryPoint.csproj" />
