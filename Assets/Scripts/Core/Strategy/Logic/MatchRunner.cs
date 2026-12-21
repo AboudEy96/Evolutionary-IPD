@@ -19,10 +19,15 @@ namespace EvoIPD.Core
             _payoff = payoff;
         }
         
-        public MatchResult PlayMatch(IStartegy playerA, IStartegy playerB, int rounds)
+        public MatchResult PlayMatch(IStrategy playerA, IStrategy playerB, int rounds, double noise = 0.0, Random rng = null)
         {
+            if (noise < 0.0 || noise > 1.0)
+                throw new ArgumentOutOfRangeException(nameof(noise), "noise must be between 0 and 1.");
 
- // reset data first time on match start
+            if (noise > 0.0 && rng == null)
+                rng = new Random();
+
+            // reset data first time on match start
             playerA.Reset();
             playerB.Reset();
             
@@ -37,6 +42,12 @@ namespace EvoIPD.Core
                 // decide
                 Move moveA = playerA.Decide(round, historyA, historyB);
                 Move moveB = playerB.Decide(round, historyB, historyA);
+
+                if (noise > 0.0)
+                {
+                    if (rng.NextDouble() < noise) moveA = Flip(moveA);
+                    if (rng.NextDouble() < noise) moveB = Flip(moveB);
+                }
 
                 historyA[round] = moveA;
                 historyB[round] = moveB;
@@ -53,5 +64,9 @@ namespace EvoIPD.Core
 
             return result;
         }
+
+        private static Move Flip(Move move) =>
+            move == Move.Cooperate ? Move.Defect : Move.Cooperate;
+
     }
 }
