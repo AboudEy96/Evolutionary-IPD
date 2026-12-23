@@ -13,6 +13,8 @@ public class MatchTest : MonoBehaviour
         RunAndLog(runner, new AlwaysCooperate(), new AlwaysDefect());
         RunAndLog(runner, new TitForTat(), new AlwaysDefect());
         RunAndLog(runner, new TitForTat(), new AlwaysCooperate());
+        RunAndLog(runner, new SoftMajority(), new AlwaysDefect());
+        RunAndLog(runner, new SoftMajority(), new TitForTat());
     }
 
     private void RunAndLog(MatchRunner runner, IStrategy a, IStrategy b)
