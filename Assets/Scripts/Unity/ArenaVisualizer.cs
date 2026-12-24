@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using EvoIPD.Core;
 using UnityEngine;
@@ -16,12 +17,20 @@ namespace EvoIPD.Visualization
         private readonly List<RobotView> _robots = new List<RobotView>();
 
         public int SpotCount => spots.childCount;
+        public event Action<int> RobotClicked; // gives the robot number
 
         private void Awake()
         {
             foreach (Transform spot in spots)
-                _robots.Add(Instantiate(robotPrefab, spot.position, spot.rotation, transform));
+            {
+                RobotView robot = Instantiate(robotPrefab, spot.position, spot.rotation, transform);
+                int number = _robots.Count;
+                robot.Clicked += () => RobotClicked?.Invoke(number);
+                _robots.Add(robot);
+            }
         }
+
+        public Vector3 GetRobotPosition(int number) => _robots[number].transform.position;
 
         public void ShowNewborns()
         {

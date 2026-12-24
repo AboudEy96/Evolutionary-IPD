@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using EvoIPD.Core;
 using TMPro;
 using UnityEngine;
@@ -36,6 +37,11 @@ namespace EvoIPD.Visualization
         public bool IsPaused { get; set; }
         public bool StopEachGeneration { get; set; }
 
+        // the robot info panel reads these
+        public IReadOnlyList<Agent> Population => _manager.Population;
+        public int Generation => _manager.CurrentGeneration;
+        public bool ResultsShown { get; private set; } // false while the robots are leaving or newborn
+
         private void Start()
         {
             StartSimulation();
@@ -47,6 +53,7 @@ namespace EvoIPD.Visualization
         {
             StopAllCoroutines();
             IsPaused = false;
+            ResultsShown = false;
             _manager = new EvolutionManager(CreateConfig());
             StartCoroutine(PlayFromStart());
         }
@@ -94,6 +101,7 @@ namespace EvoIPD.Visualization
                 yield return WaitWhilePaused();
 
                 // 1. the old generation leaves
+                ResultsShown = false;
                 arena.HideAll();
                 yield return Wait(stepTime);
 
@@ -141,6 +149,7 @@ namespace EvoIPD.Visualization
 
             // P = everyone cheats, R = everyone cooperates
             arena.ShowResults(_manager.Population, _payoff.P, _payoff.R);
+            ResultsShown = true;
 
             statusText.text =
                 $"Generation {stats.Generation} / {generations - 1}\n" +

@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace EvoIPD.Visualization
 {
@@ -6,7 +8,7 @@ namespace EvoIPD.Visualization
     /// One robot on the arena. It only knows its size and its color,
     /// and moves smoothly towards them every frame.
     /// </summary>
-    public class RobotView : MonoBehaviour
+    public class RobotView : MonoBehaviour, IPointerClickHandler
     {
         [SerializeField] private Renderer body;
         [SerializeField] private int[] coloredParts; // material slots that change color
@@ -20,6 +22,8 @@ namespace EvoIPD.Visualization
         [SerializeField] private Color newbornColor = Color.gray;
         [SerializeField] private Color defectColor = new Color(0.9f, 0.1f, 0.1f);
         [SerializeField] private Color cooperateColor = new Color(0.1f, 0.85f, 0.2f);
+
+        public event Action Clicked;
 
         private Material[] _materials;
         private float _targetSize;
@@ -51,6 +55,12 @@ namespace EvoIPD.Visualization
         public void Hide()
         {
             _targetSize = 0f;
+        }
+
+        // called by the EventSystem (needs the collider here and the PhysicsRaycaster on the camera)
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            Clicked?.Invoke();
         }
 
         private void Update()
