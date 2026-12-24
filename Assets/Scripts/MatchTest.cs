@@ -13,6 +13,9 @@ public class MatchTest : MonoBehaviour
         RunAndLog(runner, new AlwaysCooperate(), new AlwaysDefect());
         RunAndLog(runner, new TitForTat(), new AlwaysDefect());
         RunAndLog(runner, new TitForTat(), new AlwaysCooperate());
+        RunAndLog(runner, new GenerousTitForTat(0.1), new AlwaysDefect());
+        RunAndLog(runner, new GenerousTitForTat(0.1), new GrimTrigger());
+    }
     }
 
     private void RunAndLog(MatchRunner runner, IStrategy a, IStrategy b)
