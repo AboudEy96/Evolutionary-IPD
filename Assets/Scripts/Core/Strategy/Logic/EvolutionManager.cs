@@ -313,6 +313,9 @@ namespace EvoIPD.Core
                 new Pavlov(),
                 new GenerousTitForTat(0.1, evalRng),
                 new RandomStrategy(evalRng)
+                new GenerousTitForTat(0.1, evalRng)
+
+                
             };
 
             var results = new List<BaselineResult>(baselines.Length);
