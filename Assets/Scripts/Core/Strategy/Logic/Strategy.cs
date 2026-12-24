@@ -33,6 +33,22 @@ namespace EvoIPD.Core
             return oppHistory[round - 1];
         }
     }
+
+    // Suspicious Tit-for-Tat defects on the opening move, then mirrors the opponent.
+    public class SuspiciousTitForTat : IStrategy
+    {
+        public string Name => "Suspicious-Tit-for-Tat";
+
+        public void Reset() { }
+
+        public Move Decide(int round, Move[] myHistory, Move[] oppHistory)
+        {
+            if (round == 0)
+                return Move.Defect;
+
+            return oppHistory[round - 1];
+        }
+    }
     
 // grim if someone cheats i will always cheater.
     public class GrimTrigger : IStrategy

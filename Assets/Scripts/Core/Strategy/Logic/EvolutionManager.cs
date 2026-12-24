@@ -309,6 +309,7 @@ namespace EvoIPD.Core
                 new AlwaysCooperate(),
                 new AlwaysDefect(),
                 new TitForTat(),
+                new SuspiciousTitForTat(),
                 new GrimTrigger(),
                 new Pavlov(),
                 new RandomStrategy(evalRng),
