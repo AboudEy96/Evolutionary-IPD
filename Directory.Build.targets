@@ -1,0 +1,5 @@
+﻿<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Assembly-CSharp.gen' or '$(MSBuildProjectName)' == 'Assembly-CSharp-Editor.gen'">
+    <LangVersion>12.0</LangVersion>
+  </PropertyGroup>
+</Project>

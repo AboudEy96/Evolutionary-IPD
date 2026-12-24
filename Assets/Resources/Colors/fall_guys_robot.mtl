@@ -1,0 +1,47 @@
+# Material library for Fall Guys Robot 3D
+
+newmtl White_Plastic_Satin
+Kd 0.937 0.933 0.973
+Ks 0.25 0.25 0.25
+Ns 45.0
+
+newmtl Green_Rubber_Matte
+Kd 0.075 0.840 0.180
+Ks 0.22 0.22 0.22
+Ns 35.0
+
+newmtl Green_Ear_Inner
+Kd 0.118 0.960 0.251
+Ke 0.02 0.28 0.04
+Ks 0.55 0.55 0.55
+Ns 90.0
+
+newmtl Antenna_Dark
+Kd 0.165 0.184 0.220
+Ks 0.35 0.35 0.35
+Ns 50.0
+
+newmtl Antenna_Green
+Kd 0.110 0.878 0.212
+Ks 0.45 0.45 0.45
+Ns 70.0
+
+newmtl Arm_Sleeve_Striped
+Kd 1.0 1.0 1.0
+map_Kd arm_sleeve_stripe.png
+Ks 0.25 0.25 0.25
+Ns 40.0
+
+newmtl Visor_Screen_Glass
+Kd 1.0 1.0 1.0
+map_Kd visor_base.png
+map_Ke visor_emissive.png
+Ks 0.70 0.70 0.70
+Ns 120.0
+
+newmtl Eyes_Emissive_Green
+Kd 0.357 1.0 0.412
+Ke 0.30 1.0 0.34
+Ks 0.40 0.40 0.40
+Ns 80.0
+
