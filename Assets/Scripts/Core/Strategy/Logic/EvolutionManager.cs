@@ -311,8 +311,7 @@ namespace EvoIPD.Core
                 new TitForTat(),
                 new GrimTrigger(),
                 new Pavlov(),
-                new GenerousTitForTat(0.1, evalRng),
-                new RandomStrategy(evalRng)
+                new RandomStrategy(evalRng),
                 new GenerousTitForTat(0.1, evalRng)
 
                 

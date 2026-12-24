@@ -1,0 +1,6 @@
+<!-- Auto generated alongside 'Assembly-CSharp-Editor.gen.csproj'. Do not edit. -->
+<Project>
+  <ItemGroup>
+    <Analyzer Include="$(SolutionDir)Library/PackageCache/com.unity.pipeline@e6fdfce1aed4/Runtime/Analyzers/IlInterpreterAnalyzer.dll" />
+  </ItemGroup>
+</Project>

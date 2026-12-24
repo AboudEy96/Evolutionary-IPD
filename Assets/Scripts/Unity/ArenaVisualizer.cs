@@ -1,6 +1,48 @@
-namespace EvoIPD.Core;
+using System.Collections.Generic;
+using EvoIPD.Core;
+using UnityEngine;
 
-public class ArenaVisualizer
+namespace EvoIPD.Visualization
 {
-    
+    /// <summary>
+    /// Puts one robot on every hexagon and shows the population on them.
+    /// Robot number i always shows agent number i.
+    /// </summary>
+    public class ArenaVisualizer : MonoBehaviour
+    {
+        [SerializeField] private RobotView robotPrefab;
+        [SerializeField] private Transform spots; // one child per hexagon, ordered from the center outwards
+
+        private readonly List<RobotView> _robots = new List<RobotView>();
+
+        public int SpotCount => spots.childCount;
+
+        private void Awake()
+        {
+            foreach (Transform spot in spots)
+                _robots.Add(Instantiate(robotPrefab, spot.position, spot.rotation, transform));
+        }
+
+        public void ShowNewborns()
+        {
+            foreach (RobotView robot in _robots)
+                robot.ShowNewborn();
+        }
+
+        public void HideAll()
+        {
+            foreach (RobotView robot in _robots)
+                robot.Hide();
+        }
+
+        // lowScore gives the smallest robot, highScore gives the biggest one
+        public void ShowResults(IReadOnlyList<Agent> agents, float lowScore, float highScore)
+        {
+            for (int i = 0; i < _robots.Count; i++)
+            {
+                float score = Mathf.InverseLerp(lowScore, highScore, (float)agents[i].Fitness);
+                _robots[i].ShowResult(score, (float)agents[i].CoopRate);
+            }
+        }
+    }
 }
